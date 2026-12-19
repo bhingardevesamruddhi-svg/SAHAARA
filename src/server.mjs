@@ -5,7 +5,7 @@ import path from 'node:path';
 import { openDatabase } from './db.mjs';
 import { sha, token, hashPassword, verifyPassword, validTimezone, validTime, validDay, localClock, publicUser, refreshAlerts } from './domain.mjs';
 
-const root = fileURLToPath(new URL('../public/', import.meta.url));
+const root = fileURLToPath(new URL('../web/dist/', import.meta.url));
 const sessionAge = 7 * 24 * 60 * 60 * 1000;
 const error = (status,message) => Object.assign(new Error(message),{status});
 const ensure = (condition,status,message) => { if (!condition) throw error(status,message); };
@@ -214,12 +214,54 @@ export function createApp({ filename=process.env.DB_PATH||'data/sahaara.db', clo
       const route=new URL(req.url,'http://localhost').pathname;
       if(route.startsWith('/api/')) return await api(req,res,route);
       if(req.method!=='GET'&&req.method!=='HEAD') throw error(405,'Method not allowed.');
-      const files={'/':'index.html','/index.html':'index.html','/app.js':'app.js','/style.css':'style.css'};
-      const file=files[route];
-      if(!file) throw error(404,'Not found.');
-      const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8'};
-      res.writeHead(200,{'Content-Type':types[path.extname(file)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"});
-      res.end(req.method==='HEAD'?undefined:await readFile(path.join(root,file)));
+      
+      const { readdirSync } = await import('node:fs');
+      const files = readdirSync(root, {
+        recursive: true,
+        withFileTypes: true
+      });
+
+      const available = new Map();
+
+      for (const entry of files) {
+        if (!entry.isFile()) continue;
+        const full = path.join(entry.parentPath, entry.name);
+        const relative = path.relative(root, full).split(path.sep).join('/');
+        available.set('/' + relative, full);
+      }
+
+      let target = available.get(decodeURIComponent(route));
+
+      if (!target && !path.extname(route)) {
+        target = available.get('/index.html');
+      }
+
+      if (!target) throw error(404, 'Not found.');
+
+      const types = {
+        '.html': 'text/html; charset=utf-8',
+        '.js': 'application/javascript',
+        '.css': 'text/css',
+        '.png': 'image/png',
+        '.jpg': 'image/jpeg',
+        '.jpeg': 'image/jpeg',
+        '.svg': 'image/svg+xml',
+        '.webp': 'image/webp',
+        '.ico': 'image/x-icon',
+        '.woff2': 'font/woff2',
+        '.json': 'application/json'
+      };
+
+      const content = await readFile(target);
+
+      res.writeHead(200, {
+        'Content-Type': types[path.extname(target)] || 'application/octet-stream',
+        'Cache-Control': 'no-cache',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+      });
+
+      res.end(req.method === 'HEAD' ? undefined : content);
     } catch(e) {
       if(!e.status) console.error(e);
       if(!res.headersSent) send(res,e.status||500,{error:e.status?e.message:'Unexpected server error.'}); else res.end();
