@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caregiver Alerts — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto pb-[88px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md border-b border-outline-variant flex items-center justify-between">
+      <div class="flex flex-col gap-2xs">
+        <span class="font-label text-label-sm text-on-surface-variant">Caregiver updates</span>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Alerts</h1>
+      </div>
+      <span id="open-count" class="px-sm py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">2 open</span>
+    </header>
+
+    <main class="px-page-margin pt-md flex flex-col gap-md">
+      <!-- Filter Controls -->
+      <section class="flex items-center justify-between gap-xs">
+        <div class="flex gap-2xs">
+          <button type="button" onclick="filterAlerts(&#39;all&#39;, this)" class="f-btn min-h-[48px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm">All</button>
+          <button type="button" onclick="filterAlerts(&#39;open&#39;, this)" class="f-btn min-h-[48px] px-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm">Open</button>
+          <button type="button" onclick="filterAlerts(&#39;resolved&#39;, this)" class="f-btn min-h-[48px] px-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm">Resolved</button>
+        </div>
+        <select aria-label="Filter by date" class="min-h-[48px] px-sm rounded-input bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface">
+          <option>Today</option>
+          <option>Last 7 days</option>
+        </select>
+      </section>
+
+      <!-- Chronological Alerts -->
+      <section class="flex flex-col gap-sm">
+        <!-- Alert 1: Help requested -->
+        <article data-status="open" class="alert-card p-md rounded-card bg-surface-container border border-accent flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_1.png" alt="Lakshmi Iyer" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">Lakshmi Iyer</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Today · 8:15 AM</span>
+              </div>
+            </div>
+            <span class="status-pill px-xs py-1 rounded-tag bg-accent-container text-on-accent-container font-label text-label-sm">Help requested</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface">
+            Selected &#34;Yes, please check on me&#34; — Knee feels stiff today.
+          </p>
+          <div class="pt-xs border-t border-outline-variant flex items-center gap-xs">
+            <button type="button" onclick="acknowledge(this)" class="ack-btn flex-1 min-h-[48px] rounded-xl border border-outline-variant bg-surface text-on-surface font-label text-label-sm">
+              Acknowledge
+            </button>
+            <a href="tel:+919845012345" class="min-h-[48px] px-md rounded-xl bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-2xs">
+              <span class="material-symbols-outlined text-[18px]">call</span>
+              <span>Call</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Alert 2: Missed check-in -->
+        <article data-status="open" class="alert-card p-md rounded-card bg-surface-container border border-warning flex flex-col gap-sm">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_2.png" alt="Raghav Deshmukh" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">Raghav Deshmukh</span>
+                <span class="font-label text-label-sm text-on-surface-variant">Yesterday · 10:15 AM</span>
+              </div>
+            </div>
+            <span class="status-pill px-xs py-1 rounded-tag bg-warning-container text-on-warning-container font-label text-label-sm">Missed check-in</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface">
+            No morning check-in received by 10:00 AM deadline.
+          </p>
+          <div class="pt-xs border-t border-outline-variant flex items-center gap-xs">
+            <button type="button" onclick="acknowledge(this)" class="ack-btn flex-1 min-h-[48px] rounded-xl border border-outline-variant bg-surface text-on-surface font-label text-label-sm">
+              Acknowledge
+            </button>
+            <a href="tel:+919820098765" class="min-h-[48px] px-md rounded-xl bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-2xs">
+              <span class="material-symbols-outlined text-[18px]">call</span>
+              <span>Call</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Alert 3: Resolved -->
+        <article data-status="resolved" class="alert-card p-md rounded-card bg-surface-container border border-outline-variant flex flex-col gap-sm opacity-85">
+          <div class="flex items-start justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_3.png" alt="Meera Deshmukh" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-md text-on-surface">Meera Deshmukh</span>
+                <span class="font-label text-label-sm text-on-surface-variant">16 Dec · 9:05 AM</span>
+              </div>
+            </div>
+            <span class="status-pill px-xs py-1 rounded-tag bg-success-container text-on-success-container font-label text-label-sm">Resolved</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Acknowledged by Aarav after morning phone call.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Caregiver Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container border-t border-outline-variant px-xs py-2xs grid grid-cols-4 z-20">
+      <a href="../caregiver-dashboard/CaregiverDashboard.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">home</span>
+        <span>Home</span>
+      </a>
+      <a href="../caregiver-dashboard-desktop/CaregiverDashboardDesktop.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">diversity_1</span>
+        <span>Family</span>
+      </a>
+      <a href="../caregiver-alerts/CaregiverAlerts.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">notifications</span>
+        <span>Alerts</span>
+      </a>
+      <a href="../profile-settings/ProfileAndSettings.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">person</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function acknowledge(btn) {
+      const card = btn.closest('.alert-card');
+      card.dataset.status = 'resolved';
+      const pill = card.querySelector('.status-pill');
+      pill.textContent = 'Resolved';
+      pill.className = 'status-pill px-xs py-1 rounded-tag bg-success-container text-on-success-container font-label text-label-sm';
+      btn.textContent = 'Acknowledged';
+      btn.disabled = true;
+      updateOpenCount();
+    }
+
+    function updateOpenCount() {
+      const open = Array.from(document.querySelectorAll('.alert-card')).filter(c => c.dataset.status === 'open').length;
+      document.getElementById('open-count').textContent = open + ' open';
+    }
+
+    function filterAlerts(status, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => {
+        b.className = 'f-btn min-h-[48px] px-sm rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm';
+      });
+      btn.className = 'f-btn min-h-[48px] px-sm rounded-full bg-primary text-on-primary font-label text-label-sm';
+
+      document.querySelectorAll('.alert-card').forEach(c => {
+        c.hidden = status !== 'all' && c.dataset.status !== status;
+      });
+    }
+  </script>
+
+
+</body></html>

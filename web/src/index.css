@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F8F5EF;
+    color: #242723;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #193D32;
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+}
+
+.playing .wave-bar,
+.recording .wave-bar {
+  animation: wavePulse 0.8s ease-in-out infinite;
+}
+
+.playing .wave-bar:nth-child(2),
+.recording .wave-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.playing .wave-bar:nth-child(3),
+.recording .wave-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.playing .wave-bar:nth-child(4),
+.recording .wave-bar:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.check-stroke {
+  stroke-dasharray: 36;
+  stroke-dashoffset: 0;
+  animation: drawCheck 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Text size preference classes applied on root wrapper */
+.text-scale-standard {
+  font-size: 16px;
+}
+
+.text-scale-large {
+  font-size: 18px;
+}
+
+.text-scale-extra {
+  font-size: 21px;
+}

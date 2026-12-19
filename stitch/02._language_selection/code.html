@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Selection — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+    .wave-bar { animation: wavePulse 0.9s ease-in-out infinite; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-lg flex flex-col justify-between gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between">
+      <a href="../welcome/Welcome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Welcome" class="w-12 h-12 min-h-[48px] min-w-[48px] rounded-full bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center hover:bg-secondary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Step 1 of 3</span>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Choose your preferred language
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          You can change this anytime in your profile.
+        </p>
+      </div>
+
+      <!-- Three Language Choices -->
+      <div class="flex flex-col divide-y divide-outline-variant border-y border-outline-variant" role="radiogroup" aria-label="Select language">
+        <button type="button" onclick="pickLang(&#39;en&#39;, &#39;Welcome to SAHAARA. Care, even from miles away.&#39;, this)" role="radio" aria-checked="true" class="lang-opt w-full min-h-[76px] py-md px-sm bg-primary-container/60 text-left flex items-center justify-between gap-md transition-colors duration-state-change">
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">English</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Default language</span>
+          </div>
+          <span class="lang-check material-symbols-outlined text-[26px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </button>
+
+        <button type="button" onclick="pickLang(&#39;hi&#39;, &#39;सहारा में आपका स्वागत है। दूर रहकर भी अपनों की देखभाल।&#39;, this)" role="radio" aria-checked="false" class="lang-opt w-full min-h-[76px] py-md px-sm bg-transparent text-left flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">हिंदी</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hindi</span>
+          </div>
+          <span class="lang-check material-symbols-outlined text-[26px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+
+        <button type="button" onclick="pickLang(&#39;mr&#39;, &#39;सहारा मध्ये आपले स्वागत आहे. लांब असूनही काळजी.&#39;, this)" role="radio" aria-checked="false" class="lang-opt w-full min-h-[76px] py-md px-sm bg-transparent text-left flex items-center justify-between gap-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <div class="flex flex-col">
+            <span class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">मराठी</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Marathi</span>
+          </div>
+          <span class="lang-check material-symbols-outlined text-[26px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+        </button>
+      </div>
+
+      <!-- Audio Preview Concept -->
+      <section class="p-md rounded-card bg-surface-container border border-outline-variant flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <button type="button" onclick="playPreview()" aria-label="Listen to voice greeting preview" class="w-12 h-12 min-h-[48px] min-w-[48px] rounded-full bg-accent-container text-on-accent-container inline-flex items-center justify-center hover:opacity-90 transition-opacity duration-state-change">
+              <span id="audio-icon" class="material-symbols-outlined text-[24px]">volume_up</span>
+            </button>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Audio preview</span>
+              <span id="audio-status" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tap to hear a gentle greeting</span>
+            </div>
+          </div>
+          <div id="audio-wave" hidden class="flex items-center gap-1 h-6 pr-xs" aria-hidden="true">
+            <span class="w-1 h-3 rounded-full bg-accent wave-bar"></span>
+            <span class="w-1 h-5 rounded-full bg-accent wave-bar" style="animation-delay: 0.15s;"></span>
+            <span class="w-1 h-4 rounded-full bg-accent wave-bar" style="animation-delay: 0.3s;"></span>
+            <span class="w-1 h-6 rounded-full bg-accent wave-bar" style="animation-delay: 0.45s;"></span>
+          </div>
+        </div>
+        <p id="audio-quote" class="font-body text-body-md text-on-surface italic border-t border-outline-variant pt-sm" data-design-text-token="body-md">
+          &#34;Welcome to SAHAARA. Care, even from miles away.&#34;
+        </p>
+      </section>
+    </main>
+
+    <footer class="pb-sm">
+      <a id="lang-continue" href="../role-selection/RoleSelection.html?lang=en" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] px-lg rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-sm hover:opacity-95 transition-opacity duration-state-change">
+        <span data-design-text-token="label-lg">Continue</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    function pickLang(code, quote, btn) {
+      document.querySelectorAll('.lang-opt').forEach(el => {
+        el.setAttribute('aria-checked', 'false');
+        el.classList.remove('bg-primary-container/60');
+        el.classList.add('bg-transparent');
+        const icon = el.querySelector('.lang-check');
+        icon.textContent = 'radio_button_unchecked';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        icon.classList.remove('text-primary');
+        icon.classList.add('text-outline');
+      });
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-transparent');
+      btn.classList.add('bg-primary-container/60');
+      const icon = btn.querySelector('.lang-check');
+      icon.textContent = 'check_circle';
+      icon.style.fontVariationSettings = "'FILL' 1";
+      icon.classList.remove('text-outline');
+      icon.classList.add('text-primary');
+      document.getElementById('audio-quote').textContent = '"' + quote + '"';
+      document.getElementById('lang-continue').href = '../role-selection/RoleSelection.html?lang=' + code;
+    }
+
+    function playPreview() {
+      const wave = document.getElementById('audio-wave');
+      const status = document.getElementById('audio-status');
+      wave.hidden = false;
+      status.textContent = 'Playing voice preview...';
+      setTimeout(() => {
+        wave.hidden = true;
+        status.textContent = 'Tap to hear a gentle greeting';
+      }, 2200);
+    }
+  </script>
+
+
+</body></html>

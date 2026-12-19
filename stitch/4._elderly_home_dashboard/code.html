@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+    .wave-bar { transform-origin: center; }
+    .playing .wave-bar { animation: wavePulse 0.8s ease-in-out infinite; }
+    .playing .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .playing .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto pb-[88px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="px-page-margin pt-lg pb-md flex items-center justify-between border-b border-outline-variant">
+      <div class="flex items-center gap-xs">
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M18 7C11.9 7 7 11.9 7 18C7 22.1 9.2 25.7 12.6 27.6" stroke="#193D32" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M18 29C24.1 29 29 24.1 29 18C29 13.9 26.8 10.3 23.4 8.4" stroke="#C97857" stroke-width="2.2" stroke-linecap="round"></path>
+          <circle cx="18" cy="18" r="3" fill="#193D32"></circle>
+        </svg>
+        <span class="font-display text-[20px] tracking-wide text-primary">SAHAARA</span>
+      </div>
+      <div class="flex items-center gap-xs">
+        <button id="voice-btn" type="button" onclick="toggleReadAloud(this)" aria-label="Read today&#39;s summary aloud" class="min-h-[48px] px-sm rounded-full bg-surface-container border border-outline-variant inline-flex items-center gap-xs text-primary font-label text-label-sm hover:bg-secondary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">volume_up</span>
+          <span class="inline-flex items-center gap-1 h-3" aria-hidden="true">
+            <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+            <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+            <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+          </span>
+          <span id="voice-label">Listen</span>
+        </button>
+        <a href="../profile-settings/ProfileAndSettings.html" aria-label="Open Meera&#39;s profile" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full overflow-hidden border border-outline-variant block">
+          <img src="images/image_1.png" alt="Meera Deshmukh" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-lg flex flex-col gap-xl">
+      <!-- Editorial Greeting -->
+      <section class="flex flex-col gap-2xs">
+        <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Saturday, 19 December</p>
+        <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+          Good morning, Meera.
+        </h1>
+      </section>
+
+      <!-- Daily Check-in Journal Card -->
+      <section class="p-md rounded-card bg-surface-container border border-outline-variant flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="flex flex-col gap-2xs">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Daily wellbeing check-in</span>
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">
+              How are you feeling today?
+            </h2>
+          </div>
+          <span class="px-xs py-1 rounded-tag bg-secondary text-on-secondary font-label text-label-sm shrink-0">Due 10 AM</span>
+        </div>
+
+        <!-- Custom Line-Art SVG Expressions -->
+        <div class="grid grid-cols-3 gap-xs" role="radiogroup" aria-label="How are you feeling today?">
+          <button type="button" onclick="selectMood(&#39;good&#39;, this)" aria-checked="false" role="radio" class="mood-btn min-h-[88px] p-sm rounded-card border border-outline-variant bg-surface flex flex-col items-center justify-center gap-xs transition-all duration-state-change hover:border-primary">
+            <svg class="w-9 h-9 text-primary" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+              <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <path d="M12.5 21C14 23.2 16 24.2 18 24.2C20 24.2 22 23.2 23.5 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-label text-label-md text-on-surface">Good</span>
+          </button>
+
+          <button type="button" onclick="selectMood(&#39;okay&#39;, this)" aria-checked="false" role="radio" class="mood-btn min-h-[88px] p-sm rounded-card border border-outline-variant bg-surface flex flex-col items-center justify-center gap-xs transition-all duration-state-change hover:border-primary">
+            <svg class="w-9 h-9 text-on-surface-variant" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+              <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <path d="M13 22H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-label text-label-md text-on-surface">Okay</span>
+          </button>
+
+          <button type="button" onclick="selectMood(&#39;not-well&#39;, this)" aria-checked="false" role="radio" class="mood-btn min-h-[88px] p-sm rounded-card border border-outline-variant bg-surface flex flex-col items-center justify-center gap-xs transition-all duration-state-change hover:border-accent">
+            <svg class="w-9 h-9 text-accent" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+              <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+              <path d="M13 23.5C14.3 21.8 16 21 18 21C20 21 21.7 21.8 23 23.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+            <span class="font-label text-label-md text-on-surface">Not Well</span>
+          </button>
+        </div>
+
+        <a id="checkin-cta" href="../daily-checkin/DailyHealthCheckin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-[52px] px-lg rounded-xl bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs hover:opacity-95 transition-opacity duration-state-change">
+          <span>Check In Now</span>
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+
+        <p class="font-body text-body-sm text-on-surface-variant text-center text-balance">
+          Takes under 30 seconds · Shared with Aarav
+        </p>
+      </section>
+
+      <!-- Today's Routine Vertical Timeline -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-2xs">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Today&#39;s routine</h2>
+            <p id="routine-progress-text" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 of 4 completed</p>
+          </div>
+          <a href="../reminders/Reminders.html" class="min-h-[48px] inline-flex items-center font-label text-label-md text-primary underline underline-offset-4">
+            View all
+          </a>
+        </div>
+
+        <div class="relative pl-6 flex flex-col gap-sm border-l border-outline-variant ml-2">
+          <!-- Item 1 (Done) -->
+          <button type="button" onclick="toggleRoutine(this)" data-done="true" class="routine-item relative text-left p-md rounded-card bg-surface-container border border-outline-variant flex items-center justify-between gap-sm min-h-[64px] transition-colors duration-state-change">
+            <span class="timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-primary border-2 border-surface"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant line-through">8:00 AM</span>
+              <span class="font-title text-title-md text-on-surface-variant line-through">Morning walk in courtyard</span>
+            </div>
+            <span class="check-icon w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+          </button>
+
+          <!-- Item 2 (Due) -->
+          <button type="button" onclick="toggleRoutine(this)" data-done="false" class="routine-item relative text-left p-md rounded-card bg-surface-container border border-primary flex items-center justify-between gap-sm min-h-[64px] transition-colors duration-state-change">
+            <span class="timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-accent border-2 border-surface"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-accent-container">9:00 AM · Due now</span>
+              <span class="font-title text-title-md text-on-surface">Blood pressure medicine</span>
+            </div>
+            <span class="check-icon w-7 h-7 rounded-full border-2 border-outline text-transparent inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+          </button>
+
+          <!-- Item 3 -->
+          <button type="button" onclick="toggleRoutine(this)" data-done="false" class="routine-item relative text-left p-md rounded-card bg-surface-container border border-outline-variant flex items-center justify-between gap-sm min-h-[64px] transition-colors duration-state-change">
+            <span class="timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-surface-container border-2 border-outline"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">1:00 PM</span>
+              <span class="font-title text-title-md text-on-surface">Warm lunch &amp; water</span>
+            </div>
+            <span class="check-icon w-7 h-7 rounded-full border-2 border-outline text-transparent inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+          </button>
+
+          <!-- Item 4 -->
+          <button type="button" onclick="toggleRoutine(this)" data-done="false" class="routine-item relative text-left p-md rounded-card bg-surface-container border border-outline-variant flex items-center justify-between gap-sm min-h-[64px] transition-colors duration-state-change">
+            <span class="timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-surface-container border-2 border-outline"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-on-surface-variant">5:00 PM</span>
+              <span class="font-title text-title-md text-on-surface">Evening call with Aarav</span>
+            </div>
+            <span class="check-icon w-7 h-7 rounded-full border-2 border-outline text-transparent inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]">check</span>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Connected Caregiver Strip -->
+      <section class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <img src="images/image_2.png" alt="Aarav Deshmukh" class="w-12 h-12 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant">Connected caregiver</span>
+            <span class="font-title text-title-md text-on-surface">Aarav Deshmukh</span>
+          </div>
+        </div>
+        <a href="../caregiver-connection/CaregiverConnection.html" class="min-h-[48px] px-md rounded-xl border border-outline-variant bg-surface-container font-label text-label-sm text-on-surface inline-flex items-center justify-center hover:bg-secondary">
+          Manage
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container border-t border-outline-variant px-xs py-2xs grid grid-cols-4 z-20">
+      <a href="../elderly-home/ElderlyHomeDashboard.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span>Home</span>
+      </a>
+      <a href="../reminders/Reminders.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">event_note</span>
+        <span>Routine</span>
+      </a>
+      <a href="../checkin-history/HealthCheckinHistory.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">calendar_month</span>
+        <span>History</span>
+      </a>
+      <a href="../profile-settings/ProfileAndSettings.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">person</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function selectMood(mood, btn) {
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.classList.remove('border-2', 'border-primary', 'bg-primary-container');
+        b.classList.add('border', 'border-outline-variant', 'bg-surface');
+        b.setAttribute('aria-checked', 'false');
+      });
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface');
+      btn.classList.add('border-2', 'border-primary', 'bg-primary-container');
+      btn.setAttribute('aria-checked', 'true');
+      document.getElementById('checkin-cta').href = '../daily-checkin/DailyHealthCheckin.html?mood=' + encodeURIComponent(mood);
+    }
+
+    function toggleRoutine(btn) {
+      const isDone = btn.dataset.done === 'true';
+      const nextDone = !isDone;
+      btn.dataset.done = String(nextDone);
+
+      const dot = btn.querySelector('.timeline-dot');
+      const icon = btn.querySelector('.check-icon');
+      const texts = btn.querySelectorAll('div span');
+
+      if (nextDone) {
+        dot.className = 'timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-primary border-2 border-surface';
+        icon.className = 'check-icon w-7 h-7 rounded-full bg-primary text-on-primary inline-flex items-center justify-center shrink-0';
+        texts.forEach(t => t.classList.add('line-through', 'text-on-surface-variant'));
+      } else {
+        dot.className = 'timeline-dot absolute -left-[31px] w-4 h-4 rounded-full bg-surface-container border-2 border-outline';
+        icon.className = 'check-icon w-7 h-7 rounded-full border-2 border-outline text-transparent inline-flex items-center justify-center shrink-0';
+        texts.forEach(t => t.classList.remove('line-through'));
+      }
+
+      const items = document.querySelectorAll('.routine-item');
+      const completed = Array.from(items).filter(i => i.dataset.done === 'true').length;
+      document.getElementById('routine-progress-text').textContent = completed + ' of ' + items.length + ' completed';
+    }
+
+    function toggleReadAloud(btn) {
+      const playing = btn.classList.toggle('playing');
+      document.getElementById('voice-label').textContent = playing ? 'Reading' : 'Listen';
+    }
+  </script>
+
+
+</body></html>

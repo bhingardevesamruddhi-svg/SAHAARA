@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Check-in — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes wavePulse { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+    .recording .wave-bar { animation: wavePulse 0.7s ease-in-out infinite; }
+    .recording .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .recording .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto px-page-margin py-lg flex flex-col justify-between gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header & Progress -->
+    <header class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <a id="home-back-link" href="../elderly-home/ElderlyHomeDashboard.html" aria-label="Go back to home" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center hover:bg-secondary">
+          <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+        </a>
+        <button id="back-btn" type="button" hidden onclick="prevStep()" aria-label="Go back" class="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-surface-container border border-outline-variant text-on-surface inline-flex items-center justify-center hover:bg-secondary">
+          <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+        </button>
+        <span id="step-indicator" class="font-label text-label-md text-on-surface-variant tabular-nums">Question 1 of 3</span>
+      </div>
+      <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+        <div id="progress-bar" class="h-full bg-primary rounded-full transition-all duration-surface-enter" style="width: 33.33%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Question Area -->
+    <main class="flex-1 flex flex-col justify-center gap-lg">
+      <!-- STEP 1: Mood -->
+      <section id="step-1" class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-2xs">
+          <span class="font-label text-label-sm text-primary">Daily check-in</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            How are you feeling today?
+          </h1>
+        </div>
+
+        <div class="flex flex-col gap-sm" role="radiogroup" aria-label="How are you feeling today?">
+          <button type="button" onclick="pickOption(1, &#39;Good&#39;, this)" class="opt-1 min-h-[68px] px-md py-sm rounded-card border-2 border-primary bg-primary-container flex items-center justify-between transition-all duration-state-change">
+            <div class="flex items-center gap-md">
+              <svg class="w-8 h-8 text-primary shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <path d="M12.5 21C14 23.2 16 24.2 18 24.2C20 24.2 22 23.2 23.5 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-title text-title-lg text-on-surface">Good</span>
+            </div>
+            <span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>
+          </button>
+
+          <button type="button" onclick="pickOption(1, &#39;Okay&#39;, this)" class="opt-1 min-h-[68px] px-md py-sm rounded-card border border-outline-variant bg-surface-container flex items-center justify-between transition-all duration-state-change">
+            <div class="flex items-center gap-md">
+              <svg class="w-8 h-8 text-on-surface-variant shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <path d="M13 22H23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-title text-title-lg text-on-surface">Okay</span>
+            </div>
+          </button>
+
+          <button type="button" onclick="pickOption(1, &#39;Not Well&#39;, this)" class="opt-1 min-h-[68px] px-md py-sm rounded-card border border-outline-variant bg-surface-container flex items-center justify-between transition-all duration-state-change">
+            <div class="flex items-center gap-md">
+              <svg class="w-8 h-8 text-accent shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"></circle>
+                <circle cx="13.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <circle cx="22.5" cy="14.5" r="1.3" fill="currentColor"></circle>
+                <path d="M13 23.5C14.3 21.8 16 21 18 21C20 21 21.7 21.8 23 23.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              </svg>
+              <span class="font-title text-title-lg text-on-surface">Not Well</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Daily Routine -->
+      <section id="step-2" hidden class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-2xs">
+          <span class="font-label text-label-sm text-primary">Daily routine</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Have you completed your daily routine?
+          </h1>
+        </div>
+
+        <div class="flex flex-col gap-sm" role="radiogroup" aria-label="Have you completed your daily routine?">
+          <button type="button" onclick="pickOption(2, &#39;Yes&#39;, this)" class="opt-2 min-h-[60px] px-md py-sm rounded-card border-2 border-primary bg-primary-container text-left font-title text-title-lg text-on-surface flex items-center justify-between">
+            <span>Yes</span>
+            <span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>
+          </button>
+          <button type="button" onclick="pickOption(2, &#39;Partially&#39;, this)" class="opt-2 min-h-[60px] px-md py-sm rounded-card border border-outline-variant bg-surface-container text-left font-title text-title-lg text-on-surface flex items-center justify-between">
+            <span>Partially</span>
+          </button>
+          <button type="button" onclick="pickOption(2, &#39;Not Yet&#39;, this)" class="opt-2 min-h-[60px] px-md py-sm rounded-card border border-outline-variant bg-surface-container text-left font-title text-title-lg text-on-surface flex items-center justify-between">
+            <span>Not Yet</span>
+          </button>
+          <button type="button" onclick="pickOption(2, &#39;Not Applicable&#39;, this)" class="opt-2 min-h-[60px] px-md py-sm rounded-card border border-outline-variant bg-surface-container text-left font-title text-title-lg text-on-surface flex items-center justify-between">
+            <span>Not Applicable</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Help & Note -->
+      <section id="step-3" hidden class="flex flex-col gap-md">
+        <div class="flex flex-col gap-2xs">
+          <span class="font-label text-label-sm text-primary">Support</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+            Do you need any help?
+          </h1>
+        </div>
+
+        <div class="flex flex-col gap-xs" role="radiogroup" aria-label="Do you need any help?">
+          <button type="button" onclick="pickHelp(&#39;none&#39;, this)" class="opt-3 min-h-[56px] px-md py-sm rounded-card border-2 border-primary bg-primary-container text-left font-title text-title-md text-on-surface flex items-center justify-between">
+            <span>No, I&#39;m fine</span>
+            <span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>
+          </button>
+          <button type="button" onclick="pickHelp(&#39;check&#39;, this)" class="opt-3 min-h-[56px] px-md py-sm rounded-card border border-outline-variant bg-surface-container text-left font-title text-title-md text-on-surface flex items-center justify-between">
+            <span>Yes, please check on me</span>
+          </button>
+          <button type="button" onclick="pickHelp(&#39;urgent&#39;, this)" class="opt-3 min-h-[56px] px-md py-sm rounded-card border border-outline-variant bg-surface-container text-left font-title text-title-md text-error flex items-center justify-between">
+            <span>I need urgent help</span>
+          </button>
+        </div>
+
+        <!-- Immediate Urgent Guidance -->
+        <div id="urgent-banner" hidden role="alert" class="p-md rounded-card bg-error-container border border-error flex flex-col gap-xs">
+          <p class="font-title text-title-md text-on-error-container">
+            Contact local emergency services or someone nearby now. Do not wait for this app.
+          </p>
+          <a href="tel:112" class="min-h-[48px] px-md rounded-xl bg-error text-on-error font-label text-label-md inline-flex items-center justify-center gap-xs">
+            <span class="material-symbols-outlined text-[20px]">call</span>
+            <span>Call emergency services (112)</span>
+          </a>
+        </div>
+
+        <!-- Optional Note + Voice Input -->
+        <div class="flex flex-col gap-xs pt-xs">
+          <div class="flex items-center justify-between">
+            <label for="caregiver-note" class="font-label text-label-md text-on-surface">Note for Aarav (optional)</label>
+            <button id="voice-note-btn" type="button" onclick="toggleVoiceNote(this)" class="min-h-[48px] px-sm rounded-full border border-outline-variant bg-surface-container inline-flex items-center gap-xs font-label text-label-sm text-primary">
+              <span class="material-symbols-outlined text-[18px]">mic</span>
+              <span class="inline-flex items-center gap-1 h-3" aria-hidden="true">
+                <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+                <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+                <span class="wave-bar w-1 h-3 bg-primary rounded-full"></span>
+              </span>
+              <span id="voice-note-label">Speak</span>
+            </button>
+          </div>
+          <textarea id="caregiver-note" rows="2" placeholder="Add a short note, or tap Speak..." class="w-full p-sm rounded-input bg-surface-container border border-outline-variant font-body text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0"></textarea>
+          <p class="font-body text-body-sm text-on-surface-variant flex items-center gap-2xs">
+            <span class="material-symbols-outlined text-[16px]">visibility</span>
+            <span>This note is visible to Aarav Deshmukh.</span>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="flex flex-col gap-xs pt-sm">
+      <button id="next-btn" type="button" onclick="nextStep()" class="w-full min-h-[52px] px-lg rounded-xl bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs hover:opacity-95 transition-opacity duration-state-change">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+      </button>
+      <a id="submit-link" hidden href="../checkin-success/CheckinSuccess.html" class="w-full min-h-[52px] px-lg rounded-xl bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-xs hover:opacity-95 transition-opacity duration-state-change">
+        <span>Submit Check-in</span>
+        <span class="material-symbols-outlined text-[20px]">check</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const answers = { mood: 'Good', routine: 'Yes', help: 'none' };
+
+    function renderStep() {
+      [1, 2, 3].forEach(s => {
+        document.getElementById('step-' + s).hidden = s !== currentStep;
+      });
+      document.getElementById('step-indicator').textContent = 'Question ' + currentStep + ' of 3';
+      document.getElementById('progress-bar').style.width = (currentStep * 33.33) + '%';
+      document.getElementById('home-back-link').hidden = currentStep !== 1;
+      document.getElementById('back-btn').hidden = currentStep === 1;
+      document.getElementById('next-btn').hidden = currentStep === 3;
+      document.getElementById('submit-link').hidden = currentStep !== 3;
+    }
+
+    function pickOption(step, val, btn) {
+      document.querySelectorAll('.opt-' + step).forEach(b => {
+        b.classList.remove('border-2', 'border-primary', 'bg-primary-container');
+        b.classList.add('border', 'border-outline-variant', 'bg-surface-container');
+        const icon = b.querySelector('.material-symbols-outlined');
+        if (icon) icon.remove();
+      });
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container');
+      btn.classList.add('border-2', 'border-primary', 'bg-primary-container');
+      btn.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined text-primary text-[22px]">check_circle</span>');
+      if (step === 1) answers.mood = val;
+      if (step === 2) answers.routine = val;
+    }
+
+    function pickHelp(type, btn) {
+      answers.help = type;
+      document.querySelectorAll('.opt-3').forEach(b => {
+        b.classList.remove('border-2', 'border-primary', 'border-error', 'bg-primary-container', 'bg-error-container');
+        b.classList.add('border', 'border-outline-variant', 'bg-surface-container');
+        const icon = b.querySelector('.material-symbols-outlined');
+        if (icon) icon.remove();
+      });
+      const isUrgent = type === 'urgent';
+      btn.classList.remove('border', 'border-outline-variant', 'bg-surface-container');
+      btn.classList.add('border-2', isUrgent ? 'border-error' : 'border-primary', isUrgent ? 'bg-error-container' : 'bg-primary-container');
+      btn.insertAdjacentHTML('beforeend', '<span class="material-symbols-outlined ' + (isUrgent ? 'text-error' : 'text-primary') + ' text-[22px]">check_circle</span>');
+      document.getElementById('urgent-banner').hidden = !isUrgent;
+    }
+
+    function nextStep() {
+      if (currentStep < 3) {
+        currentStep += 1;
+        renderStep();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep -= 1;
+        renderStep();
+      }
+    }
+
+    function toggleVoiceNote(btn) {
+      const active = btn.classList.toggle('recording');
+      document.getElementById('voice-note-label').textContent = active ? 'Listening...' : 'Speak';
+      if (active) {
+        const note = document.getElementById('caregiver-note');
+        if (!note.value) note.value = 'Slept well last night, had warm tea this morning.';
+      }
+    }
+  </script>
+
+
+</body></html>

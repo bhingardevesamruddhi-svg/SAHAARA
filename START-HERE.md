@@ -1,0 +1,1 @@
+Open stitch/index.html for the original designs. Run npm start with Node 24+ from this folder for the separate backend demo at http://127.0.0.1:3000. See frontend/api.mjs and docs/api.md for integration. Keep stitch/ as reference. Use fictional data only.

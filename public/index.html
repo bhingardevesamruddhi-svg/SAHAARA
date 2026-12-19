@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SAHAARA · Developer preview</title>
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><h1>SAHAARA</h1><p>Developer preview · Replace this interface with your Stitch export.</p><p class="notice">Use fictional information only. This prototype is not a medical device or emergency monitoring service.</p></header>
+<main>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <section id="auth">
+    <h2>Test accounts</h2>
+    <div class="columns">
+      <form id="register"><h3>Register</h3>
+        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password (min. 10 characters)<input name="password" type="password" minlength="10" autocomplete="new-password" required></label>
+        <label>Role<select name="role"><option value="older_adult">Older adult</option><option value="caregiver">Caregiver</option></select></label>
+        <button>Create account</button>
+      </form>
+      <form id="login"><h3>Sign in</h3>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Sign in</button>
+      </form>
+    </div>
+  </section>
+  <section id="session" hidden>
+    <div class="row"><h2 id="identity"></h2><button id="refresh">Refresh</button><button id="logout">Sign out</button></div>
+    <form id="settings"><label>Time zone<input name="timezone" required></label><label id="deadlineLabel">Daily check-in deadline<input name="checkin_deadline" type="time" required></label><button>Save settings</button></form>
+  </section>
+  <section id="adult" hidden>
+    <h2>Older adult dashboard</h2><div id="today"></div>
+    <form id="checkin">
+      <h3>Daily check-in</h3>
+      <label>How are you feeling?<select name="mood"><option value="good">Good</option><option value="okay">Okay</option><option value="not_well">Not well</option></select></label>
+      <label>Have you completed your usual routine?<select name="routine"><option value="done">Yes</option><option value="partly">Some of it</option><option value="not_done">Not yet</option><option value="not_applicable">Not applicable</option></select></label>
+      <label>Do you need help?<select name="needs_help"><option value="no">No</option><option value="yes">Yes, please check on me</option><option value="urgent">I need urgent help</option></select></label>
+      <label>Optional note (visible to connected caregivers)<textarea name="note" maxlength="500" rows="3"></textarea></label>
+      <p class="notice">For immediate help, contact local emergency services or someone nearby now. Do not wait for an in-app alert.</p>
+      <button>Submit check-in</button>
+    </form>
+    <h3>Today's reminders</h3><div id="reminders"></div>
+    <form id="reminder"><h3>Add reminder</h3>
+      <label>Title<input name="title" required maxlength="100"></label>
+      <label>Category<select name="kind"><option value="task">Task</option><option value="medicine">Medicine</option><option value="appointment">Appointment</option></select></label>
+      <label>Time<input name="time" type="time" required></label>
+      <label>Date (optional; blank = every day)<input name="day" type="date"></label>
+      <button>Add reminder</button>
+    </form>
+    <h3>Manage reminders</h3><div id="allReminders"></div>
+    <h3>Trusted people</h3><p>Share a single-use invitation only with someone you trust. They can see check-ins submitted after linking, including your note. You can revoke access at any time.</p>
+    <button id="invite">Create invitation</button><div id="inviteResult"></div><div id="connections"></div>
+    <h3>Check-in history</h3><div id="history"></div>
+  </section>
+  <section id="caregiver" hidden>
+    <h2>Caregiver dashboard</h2>
+    <form id="accept"><label>Invitation code<input name="code" required autocomplete="off"></label><button>Accept invitation</button></form>
+    <p>Alerts are shown here when you refresh this page. They are not medical assessments, SMS or push notifications.</p>
+    <div id="adults"></div>
+  </section>
+</main>
+</body></html>

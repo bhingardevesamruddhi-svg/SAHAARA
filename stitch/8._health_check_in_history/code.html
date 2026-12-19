@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wellbeing History — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto pb-[88px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md border-b border-outline-variant flex items-center justify-between">
+      <div class="flex flex-col gap-2xs">
+        <span class="font-label text-label-sm text-on-surface-variant">December 2026</span>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Wellbeing history</h1>
+      </div>
+      <span class="px-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">6 / 7 days</span>
+    </header>
+
+    <main class="px-page-margin pt-lg flex flex-col gap-lg">
+      <!-- Interactive Monthly Calendar -->
+      <section class="p-md rounded-card bg-surface-container border border-outline-variant flex flex-col gap-sm">
+        <div class="grid grid-cols-7 text-center font-label text-label-sm text-on-surface-variant">
+          <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+        </div>
+        <div class="grid grid-cols-7 gap-y-1 text-center font-body text-body-md tabular-nums">
+          <span class="h-11"></span><span class="h-11"></span>
+          <button type="button" onclick="selectDay(1, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Slept peacefully.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>1</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(2, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Morning walk in park.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>2</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(3, &#39;Okay&#39;, &#39;3 of 4&#39;, &#39;A little tired after lunch.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>3</span><span class="w-1.5 h-1.5 rounded-full bg-olive"></span></button>
+          <button type="button" onclick="selectDay(4, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Aarav called in the evening.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>4</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(5, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>5</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+
+          <button type="button" onclick="selectDay(6, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Visited temple with neighbours.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>6</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(7, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>7</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(8, &#39;Not Well&#39;, &#39;2 of 4&#39;, &#39;Mild knee ache in the morning.&#39;, &#39;Checked by Aarav&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>8</span><span class="w-1.5 h-1.5 rounded-full bg-accent"></span></button>
+          <button type="button" onclick="selectDay(9, &#39;Okay&#39;, &#39;3 of 4&#39;, &#39;Feeling much better today.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>9</span><span class="w-1.5 h-1.5 rounded-full bg-olive"></span></button>
+          <button type="button" onclick="selectDay(10, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>10</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(11, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Read book in afternoon.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>11</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(12, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>12</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+
+          <button type="button" onclick="selectDay(13, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Family video call.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>13</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(14, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>14</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(15, &#39;Okay&#39;, &#39;3 of 4&#39;, &#39;Rainy morning, stayed indoors.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>15</span><span class="w-1.5 h-1.5 rounded-full bg-olive"></span></button>
+          <button type="button" onclick="selectDay(16, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Took all medicines on time.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>16</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(17, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;No note added.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>17</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(18, &#39;Good&#39;, &#39;4 of 4&#39;, &#39;Slept well, warm tea.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full flex flex-col items-center justify-center hover:bg-secondary"><span>18</span><span class="w-1.5 h-1.5 rounded-full bg-primary"></span></button>
+          <button type="button" onclick="selectDay(19, &#39;Good&#39;, &#39;1 of 4 (In progress)&#39;, &#39;Check-in completed at 8:42 AM.&#39;, &#39;None&#39;, this)" class="day-btn h-11 rounded-full bg-primary text-on-primary flex flex-col items-center justify-center"><span>19</span><span class="w-1.5 h-1.5 rounded-full bg-surface-container"></span></button>
+        </div>
+
+        <div class="pt-xs border-t border-outline-variant flex items-center justify-around font-label text-label-sm text-on-surface-variant">
+          <span class="inline-flex items-center gap-2xs"><span class="w-2 h-2 rounded-full bg-primary"></span>Good</span>
+          <span class="inline-flex items-center gap-2xs"><span class="w-2 h-2 rounded-full bg-olive"></span>Okay</span>
+          <span class="inline-flex items-center gap-2xs"><span class="w-2 h-2 rounded-full bg-accent"></span>Not Well</span>
+        </div>
+      </section>
+
+      <!-- Selected Day Detail -->
+      <section class="p-md rounded-card bg-surface-container border border-outline-variant flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="detail-date" class="font-headline text-headline-sm text-on-surface">19 December 2026</h2>
+          <span id="detail-mood" class="px-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Good</span>
+        </div>
+        <div class="flex flex-col divide-y divide-outline-variant">
+          <div class="py-xs flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Routine completion</span>
+            <span id="detail-routine" class="font-title text-title-md text-on-surface tabular-nums">1 of 4 (In progress)</span>
+          </div>
+          <div class="py-xs flex flex-col gap-2xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Personal note</span>
+            <p id="detail-note" class="font-body text-body-md text-on-surface">Check-in completed at 8:42 AM.</p>
+          </div>
+          <div class="pt-xs flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant">Help requests</span>
+            <span id="detail-help" class="font-title text-title-md text-on-surface">None</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] bg-surface-container border-t border-outline-variant px-xs py-2xs grid grid-cols-4 z-20">
+      <a href="../elderly-home/ElderlyHomeDashboard.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">home</span>
+        <span>Home</span>
+      </a>
+      <a href="../reminders/Reminders.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">event_note</span>
+        <span>Routine</span>
+      </a>
+      <a href="../checkin-history/HealthCheckinHistory.html" aria-current="page" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+        <span>History</span>
+      </a>
+      <a href="../profile-settings/ProfileAndSettings.html" class="min-h-[56px] flex flex-col items-center justify-center gap-2xs text-on-surface-variant font-label text-label-sm hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]">person</span>
+        <span>Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function selectDay(day, mood, routine, note, help, btn) {
+      document.querySelectorAll('.day-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary');
+      document.getElementById('detail-date').textContent = day + ' December 2026';
+      document.getElementById('detail-mood').textContent = mood;
+      document.getElementById('detail-routine').textContent = routine;
+      document.getElementById('detail-note').textContent = note;
+      document.getElementById('detail-help').textContent = help;
+    }
+  </script>
+
+
+</body></html>

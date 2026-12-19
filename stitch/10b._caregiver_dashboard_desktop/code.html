@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family Overview (Desktop) — SAHAARA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#193D32',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E3ECE8',
+        'on-primary-container': '#102821',
+        'secondary': '#EFF2EA',
+        'on-secondary': '#242723',
+        'secondary-container': '#E4E8DC',
+        'on-secondary-container': '#242723',
+        'accent': '#C97857',
+        'on-accent': '#262626',
+        'accent-container': '#F7EAE4',
+        'on-accent-container': '#4A2314',
+        'olive': '#A5AD89',
+        'on-olive': '#1D2116',
+        'surface': '#F8F5EF',
+        'on-surface': '#242723',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1EDE4',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E8E3D9',
+        'on-surface-variant': '#52574F',
+        'outline': '#72776E',
+        'outline-variant': '#DDD7CC',
+        'success': '#193D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3ECE8',
+        'on-success-container': '#102821',
+        'warning': '#A15C18',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FAEDE0',
+        'on-warning-container': '#4E2A06',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCEBE9',
+        'on-error-container': '#690001',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '12px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '220ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Rail -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-surface-container border-r border-outline-variant p-lg flex-col justify-between">
+      <div class="flex flex-col gap-xl">
+        <div class="flex items-center gap-xs">
+          <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 7C11.9 7 7 11.9 7 18C7 22.1 9.2 25.7 12.6 27.6" stroke="#193D32" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M18 29C24.1 29 29 24.1 29 18C29 13.9 26.8 10.3 23.4 8.4" stroke="#C97857" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="18" cy="18" r="3" fill="#193D32"></circle>
+          </svg>
+          <span class="font-display text-[22px] tracking-wide text-primary">SAHAARA</span>
+        </div>
+
+        <nav aria-label="Caregiver desktop navigation" class="flex flex-col gap-xs">
+          <a href="../caregiver-dashboard/CaregiverDashboard.html" class="min-h-[48px] px-md rounded-xl text-on-surface-variant font-label text-label-md inline-flex items-center gap-sm hover:bg-secondary">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+            <span>Home</span>
+          </a>
+          <a href="../caregiver-dashboard-desktop/CaregiverDashboardDesktop.html" aria-current="page" class="min-h-[48px] px-md rounded-xl bg-primary-container text-on-primary-container font-label text-label-md inline-flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">diversity_1</span>
+            <span>Family</span>
+          </a>
+          <a href="../caregiver-alerts/CaregiverAlerts.html" class="min-h-[48px] px-md rounded-xl text-on-surface-variant font-label text-label-md inline-flex items-center justify-between hover:bg-secondary">
+            <span class="inline-flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[22px]">notifications</span>
+              <span>Alerts</span>
+            </span>
+            <span class="px-xs py-0.5 rounded-full bg-error text-on-error font-label text-label-sm">2</span>
+          </a>
+          <a href="../profile-settings/ProfileAndSettings.html" class="min-h-[48px] px-md rounded-xl text-on-surface-variant font-label text-label-md inline-flex items-center gap-sm hover:bg-secondary">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-md border-t border-outline-variant flex items-center gap-sm">
+        <img src="images/image_1.png" alt="Aarav Deshmukh" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+        <div class="flex flex-col">
+          <span class="font-title text-title-md text-on-surface">Aarav Deshmukh</span>
+          <span class="font-body text-body-sm text-on-surface-variant">Caregiver</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-xl flex flex-col gap-xl">
+      <header class="flex items-end justify-between border-b border-outline-variant pb-lg">
+        <div class="flex flex-col gap-2xs">
+          <span class="font-label text-label-md text-on-surface-variant">Saturday, 19 December 2026</span>
+          <h1 class="font-headline text-display-lg text-on-surface" data-design-text-token="display-lg">Good morning, Aarav.</h1>
+        </div>
+        <a href="../caregiver-alerts/CaregiverAlerts.html" class="min-h-[48px] px-md rounded-xl border border-outline-variant bg-surface-container font-label text-label-md text-on-surface inline-flex items-center gap-xs hover:bg-secondary">
+          <span class="w-2 h-2 rounded-full bg-error"></span>
+          <span>2 alerts need attention</span>
+        </a>
+      </header>
+
+      <!-- Two-Column Editorial Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <!-- Loved Ones List -->
+        <section class="lg:col-span-5 flex flex-col gap-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Loved ones</h2>
+
+          <button type="button" onclick="selectPerson(&#39;Meera Deshmukh&#39;, &#39;Mother · Pune · Age 72&#39;, &#39;Checked in at 8:42 AM&#39;, &#39;Good&#39;, &#39;Slept well last night, had warm tea this morning.&#39;, &#39;1 of 4 routine items completed (Morning walk done).&#39;, &#39;../../images/avatar_meera.jpg&#39;, this)" class="person-card text-left p-md rounded-card bg-surface-container border-2 border-primary flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_2.png" alt="Meera Deshmukh" class="w-14 h-14 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-lg text-on-surface">Meera Deshmukh</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Checked in · 8:42 AM</span>
+              </div>
+            </div>
+            <span class="px-xs py-1 rounded-tag bg-success-container text-on-success-container font-label text-label-sm">Good</span>
+          </button>
+
+          <button type="button" onclick="selectPerson(&#39;Lakshmi Iyer&#39;, &#39;Aunt · Bengaluru · Age 76&#39;, &#39;Help requested at 8:15 AM&#39;, &#39;Not Well&#39;, &#39;Knee feels stiff today, please call when free.&#39;, &#39;0 of 4 routine items completed.&#39;, &#39;../../images/avatar_lakshmi.jpg&#39;, this)" class="person-card text-left p-md rounded-card bg-surface-container border border-outline-variant flex items-center justify-between gap-sm hover:border-accent">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_3.png" alt="Lakshmi Iyer" class="w-14 h-14 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-lg text-on-surface">Lakshmi Iyer</span>
+                <span class="font-body text-body-sm text-on-accent-container">Help requested · 8:15 AM</span>
+              </div>
+            </div>
+            <span class="px-xs py-1 rounded-tag bg-accent-container text-on-accent-container font-label text-label-sm">Call</span>
+          </button>
+
+          <button type="button" onclick="selectPerson(&#39;Raghav Deshmukh&#39;, &#39;Father · Pune · Age 75&#39;, &#39;Awaiting today\&#39;s check-in (Due 10 AM)&#39;, &#39;Pending&#39;, &#39;Yesterday: Felt Good and completed all 4 routine items.&#39;, &#39;Morning routine starts at 9:00 AM.&#39;, &#39;../../images/avatar_raghav.jpg&#39;, this)" class="person-card text-left p-md rounded-card bg-surface-container border border-outline-variant flex items-center justify-between gap-sm hover:border-primary">
+            <div class="flex items-center gap-sm">
+              <img src="images/image_4.png" alt="Raghav Deshmukh" class="w-14 h-14 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <span class="font-title text-title-lg text-on-surface">Raghav Deshmukh</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Due by 10:00 AM</span>
+              </div>
+            </div>
+            <span class="px-xs py-1 rounded-tag bg-secondary text-on-secondary font-label text-label-sm">Awaiting</span>
+          </button>
+        </section>
+
+        <!-- Selected Loved One Detail Panel -->
+        <section class="lg:col-span-7 p-lg rounded-card bg-surface-container border border-outline-variant flex flex-col gap-lg">
+          <div class="flex items-center justify-between gap-md pb-md border-b border-outline-variant">
+            <div class="flex items-center gap-md">
+              <img id="d-avatar" src="images/image_2.png" alt="Meera Deshmukh" class="w-16 h-16 rounded-full object-cover border border-outline-variant">
+              <div class="flex flex-col">
+                <h2 id="d-name" class="font-headline text-headline-md text-on-surface">Meera Deshmukh</h2>
+                <p id="d-meta" class="font-body text-body-md text-on-surface-variant">Mother · Pune · Age 72</p>
+              </div>
+            </div>
+            <a href="tel:+919820012345" class="min-h-[48px] px-md rounded-xl bg-primary text-on-primary font-label text-label-md inline-flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[20px]">call</span>
+              <span>Call now</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md">
+            <div class="p-md rounded-card bg-surface border border-outline-variant flex flex-col gap-2xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Latest check-in</span>
+              <span id="d-time" class="font-title text-title-md text-on-surface">Checked in at 8:42 AM</span>
+            </div>
+            <div class="p-md rounded-card bg-surface border border-outline-variant flex flex-col gap-2xs">
+              <span class="font-label text-label-sm text-on-surface-variant">Wellbeing</span>
+              <span id="d-mood" class="font-title text-title-md text-primary">Good</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-label text-label-md text-on-surface">Personal note</h3>
+            <p id="d-note" class="p-md rounded-card bg-surface border border-outline-variant font-body text-body-lg text-on-surface">
+              Slept well last night, had warm tea this morning.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <h3 class="font-label text-label-md text-on-surface">Routine progress</h3>
+            <p id="d-routine" class="font-body text-body-md text-on-surface-variant">
+              1 of 4 routine items completed (Morning walk done).
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function selectPerson(name, meta, time, mood, note, routine, avatar, btn) {
+      document.querySelectorAll('.person-card').forEach(c => {
+        c.classList.remove('border-2', 'border-primary');
+        c.classList.add('border', 'border-outline-variant');
+      });
+      btn.classList.remove('border', 'border-outline-variant');
+      btn.classList.add('border-2', 'border-primary');
+
+      document.getElementById('d-name').textContent = name;
+      document.getElementById('d-meta').textContent = meta;
+      document.getElementById('d-time').textContent = time;
+      document.getElementById('d-mood').textContent = mood;
+      document.getElementById('d-note').textContent = note;
+      document.getElementById('d-routine').textContent = routine;
+      document.getElementById('d-avatar').src = avatar;
+    }
+  </script>
+
+
+</body></html>
